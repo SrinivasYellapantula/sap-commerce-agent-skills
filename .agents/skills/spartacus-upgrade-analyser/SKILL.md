@@ -17,10 +17,10 @@ Turn a storefront codebase and target SAP Commerce / Composable Storefront versi
 - Use current official SAP Help and official SAP package/compatibility documentation for every run. Use user-provided SAP Help PDFs, SAP KBAs, exported SAP Notes, or local documentation folders as authorized inputs for that run; do not copy proprietary SAP text into reusable public skill files.
 - If SAP for Me, SAP Notes, or customer-only KBAs are needed, ask the user to provide authorized exports. Never ask for, store, or expose SAP credentials, cookies, or tokens.
 
-## Backend Update-Line Reference Routing
+## Reference Routing
 
 - When the backend path crosses `2211-jdk21.11` through `2211-jdk21.15`, read [references/2211-jdk21-11-to-15.md](references/2211-jdk21-11-to-15.md) before assessing frontend integration impact.
-- When the storefront path crosses `221121.10` through `221121.15`, read the same reference for the documented `.10 -> .11 -> .13 -> .15.1` prerequisites, package-patch rules, rollout cleanup, authentication coupling, and regression hotspots.
+- When the storefront path crosses `221121.10` through `221121.15`, read [references/221121-10-to-15.md](references/221121-10-to-15.md) for the documented `.10 -> .11 -> .13 -> .15.1` prerequisites, package-patch rules, rollout evidence, authentication coupling, and regression hotspots.
 - When the storefront path crosses `221121.17` through `221121.21`, read [references/221121-17-to-21.md](references/221121-17-to-21.md) and preserve the staged `.15 -> .17 -> .18 -> .20 -> .21` path.
 - Do not infer a Composable Storefront package target from SAP Commerce SmartEdit's Angular/Node/npm tables. Maintain separate baselines and matrices for external storefront and custom SmartEdit code.
 - Preserve SAP's exact preview and release labels, especially the `2211-jdk21.12` preview/rollout references associated with the .14 line.
@@ -45,6 +45,7 @@ Turn a storefront codebase and target SAP Commerce / Composable Storefront versi
    - Inspect every configured feature and accessibility toggle against its live rollout state for each crossed release. An `Activated (non-configurable)` toggle must be removed; when the project kept that toggle `false`, identify the affected code and behavior that now needs adaptation.
    - Check OAuth/authorizationserver alignment against the upgraded backend: no legacy implicit/password assumptions, browser clients should use authorization code with PKCE when applicable, OCC calls should send bearer JWTs expected by the new backend, and backend base URLs should point at the correct webapps.
    - For custom authorizationserver login pages, inspect whether the storefront must provide extra authorization-code request context such as base site, language, storefront domain, or a context token for backend `LoginPageUriPlaceholderProvider` resolution. Verify that the configured client id, registered redirect URI, custom login route, `ui_locales`, and any project parameters match the backend `OAuthClientDetails.loginPageUri` placeholders and allowed-host configuration.
+   - Treat authorization and identity mapping as coupled security decisions. Do not infer that email, customer UID, OAuth subject, employee UID, or external IdP subject are interchangeable. Record issuer, audience, client, subject/claim mapping, base-site/tenant context, B2B unit resolution, and account-linking behavior as evidence; hand off any proposed mapping, client, grant, redirect, PKCE, or token-storage change for explicit backend/security approval.
    - Check runtime-sensitive areas: SSR hydration/build, SmartEdit preview, CMS component mapping, route guards, interceptors, local storage/session storage auth behavior, CORS assumptions, custom checkout/cart/order flows, B2B org/user flows, language/currency/base-site config, and public asset paths.
    - Mark a change `not needed` only with repository evidence; otherwise use `needs evidence`.
 
@@ -57,7 +58,7 @@ Turn a storefront codebase and target SAP Commerce / Composable Storefront versi
    - Separate package/runtime updates, Angular migrations, Spartacus/CX migrations, custom code migrations, authentication/OAuth, OCC/backend integration, CMS/SmartEdit, SSR/build, styling/assets, tests, deployment/CCv2, and unknowns.
    - Include a recommended sequence: baseline capture, package-manager decision, migration dry-run, dependency update, compile/lint, unit tests, SSR/build, local backend integration, browser smoke tests, and CCv2 readiness.
    - Include a risk register and precise next evidence needed.
-   - End with a valid JSON handoff for `$spartacus-upgrade-implementer`.
+   - End with a valid JSON handoff matching [references/handoff-schema.md](references/handoff-schema.md) for `$spartacus-upgrade-implementer`.
 
 ## Mandatory Scans
 

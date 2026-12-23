@@ -2,13 +2,13 @@
 
 Use these workstreams when producing the analyser report:
 
-| Workstream | Evidence | Classification | Complexity | Implementer handoff |
-|---|---|---|---|---|
-| Runtime/packages | Node, npm/yarn/pnpm, Angular, TypeScript, RxJS, Spartacus packages | required/recommended/not needed/needs evidence/already addressed | straightforward/moderate/complex | exact package families and command gates |
-| Angular migration | Angular CLI, tsconfig, builders, deprecated APIs |  |  | dry-run/update command and manual fixes |
-| Spartacus/CX migration | imports, providers, feature libs, CMS mappings, config |  |  | package/API changes and affected files |
-| Auth/OAuth | token flow, interceptors, OCC config, backend webapps |  |  | backend/client decision and smoke tests |
-| OCC/backend contracts | adapters, connectors, endpoints, DTO assumptions |  |  | endpoint tests and backend dependencies |
-| CMS/SmartEdit | CMS mappings, preview config, page slots/components |  |  | preview/navigation smoke tests |
-| SSR/build/deploy | server entry, prerender, builders, CCv2 deploy config |  |  | build and deployment validation |
-| Tests/smoke | unit/e2e/lint/build/browser checks |  |  | exact verification commands |
+| ID | Workstream | Evidence | Applicability | Complexity | Recommended action | Required decision | Proposed verification |
+|---|---|---|---|---|---|---|---|
+| FE-001 | Runtime/packages | Node, package manager, Angular, TypeScript, RxJS, Spartacus packages | required/recommended/not needed/needs evidence/already addressed | straightforward/moderate/complex | exact package-family recommendation | package/runtime approval | version and build checks |
+| FE-002 | Angular migration | Angular CLI, tsconfig, builders, deprecated APIs |  |  | dry-run and manual-fix recommendation | migration approval | compile and tests |
+| FE-003 | Spartacus/CX migration | imports, providers, feature libraries, CMS mappings, config |  |  | package/API recommendation | rollout decision | build and behavior checks |
+| FE-004 | Auth/identity | flow, issuer/audience, subject mapping, clients, interceptors, OCC config |  |  | auth recommendation only | backend/security approval | login, callback, identity and logout checks |
+| FE-005 | OCC/backend contracts | adapters, connectors, endpoints, DTO assumptions |  |  | contract recommendation | backend dependency | endpoint checks |
+| FE-006 | CMS/SmartEdit | CMS mappings, preview config, page slots/components |  |  | mapping recommendation | content/SmartEdit decision | preview and navigation checks |
+| FE-007 | SSR/build/deploy | server entry, prerender, builders, CCv2 config |  |  | build/deployment recommendation | operations approval | browser/server build |
+| FE-008 | Tests/smoke | unit, e2e, lint, build, browser evidence |  |  | coverage recommendation | test-scope approval | exact proposed checks |

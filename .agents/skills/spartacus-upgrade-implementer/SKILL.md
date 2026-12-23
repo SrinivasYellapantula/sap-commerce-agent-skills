@@ -13,6 +13,7 @@ Convert an approved `$spartacus-upgrade-analyser` handoff into a frontend implem
 
 1. `analysis received`
    - Read the analyser Markdown/JSON handoff, frontend root, target version, backend status, and any authorized SAP Help PDFs/KBAs.
+   - Validate the handoff against [references/handoff-schema.md](references/handoff-schema.md), preserving its finding IDs and returning ambiguous or security-sensitive decisions for clarification.
    - Do not edit code, package files, lockfiles, configs, generated files, or run mutating commands.
 
 2. `decision pack proposed`
@@ -66,7 +67,7 @@ Convert an approved `$spartacus-upgrade-analyser` handoff into a frontend implem
 ## Backend Update-Line Reference Routing
 
 - When the backend crosses `2211-jdk21.11` through `2211-jdk21.15`, read [references/2211-jdk21-11-to-15-implementation.md](references/2211-jdk21-11-to-15-implementation.md) before preparing frontend patches.
-- When the storefront crosses `221121.10` through `221121.15`, read the same reference and preserve SAP's staged `.10 -> .11 -> .13 -> .15.1` gates.
+- When the storefront crosses `221121.10` through `221121.15`, read [references/221121-10-to-15-implementation.md](references/221121-10-to-15-implementation.md) and preserve SAP's staged `.10 -> .11 -> .13 -> .15.1` gates.
 - When the storefront crosses `221121.17` through `221121.21`, read [references/221121-17-to-21-implementation.md](references/221121-17-to-21-implementation.md) and implement one documented release gate at a time.
 - Keep backend/operations dependencies visible and out of frontend edits: forwarded-header enablement, CDN cookie rewriting, OAuth client Impex, placeholder-provider beans, allowed hosts, endpoint rollout manifests, and duplicate backend controller registration.
 - Keep SmartEdit Angular 21 work separate from the Composable Storefront dependency migration. Never use the SmartEdit library table as input to `ng update` or package-manager changes for the storefront.
@@ -83,6 +84,7 @@ Convert an approved `$spartacus-upgrade-analyser` handoff into a frontend implem
 - Authorization redirects: test `ui_locales`, `ctx`, custom placeholder parameters, public host/port/path, session-cookie scope, multisite callbacks, and logout/refresh behavior as one coupled browser flow.
 - Authorization-code prerequisites: when the approved architecture uses SAP authorization code, enable and verify the required rollout state; coordinate creation of a public backend OAuth client with no secret. Do not apply this client model to an external SSO or technical client without evidence.
 - Auth hardening: evaluate CSRF refresh before login submission, asynchronous auth config initialization, expired-refresh-token handlers, and logout propagation to all tabs together with custom auth interceptors and PunchOut header handling.
+- Identity mapping: do not change issuer, audience, client type, grant, redirect, PKCE policy, scopes, claim mapping, account linking, or the relationship among OAuth `sub`, external IdP subject, customer/employee UID, email, B2B unit, base site, and tenant without an explicit approved backend/security decision. Never solve an identity mismatch by silently switching the frontend lookup key.
 
 ## Known Frontend Hotspot Scans
 
@@ -112,4 +114,4 @@ Use the smallest approved useful step first:
 
 ## Output Contract
 
-If approval is pending, end with the decision pack and the smallest clear decisions needed. If implementation was approved, end with changed files, verification, skipped checks, residual risks, and next steps. Include a valid JSON status block with no comments, no trailing commas, no secrets, and no private endpoint credentials.
+Validate the analyser input and produce status JSON using [references/handoff-schema.md](references/handoff-schema.md). If approval is pending, end with the decision pack and the smallest clear decisions needed. If implementation was approved, end with changed files, verification, skipped checks, residual risks, and next steps. Never include secrets, tokens, cookies, personal data, or private endpoint credentials.
